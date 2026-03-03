@@ -23,10 +23,10 @@ class BreedDetailsActivity : AppCompatActivity(), DogBreedDetailsContract.View {
         setContentView(R.layout.activity_breed_details)
 
         val dog: DogModel? = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            intent.getSerializableExtra("dog", DogModel::class.java)
+            intent.getParcelableExtra("dog", DogModel::class.java)
         } else {
             @Suppress("DEPRECATION")
-            intent.getSerializableExtra("dog") as? DogModel
+            intent.getParcelableExtra("dog") as? DogModel
         }
         dog?.let {
             presenter = DogBreedDetailPresenter(this)

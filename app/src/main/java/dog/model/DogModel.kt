@@ -1,8 +1,10 @@
 package dog.model
 
+import android.os.Parcelable
 import com.google.gson.annotations.SerializedName
-import java.io.Serializable
+import kotlinx.parcelize.Parcelize
 
+@Parcelize
 data class DogModel(
 
     @SerializedName("id")
@@ -26,4 +28,4 @@ data class DogModel(
     @SerializedName("url")
     val imageUrl: String
 
-): Serializable
+): Parcelable

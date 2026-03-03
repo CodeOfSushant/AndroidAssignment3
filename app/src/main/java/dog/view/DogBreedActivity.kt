@@ -8,13 +8,17 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import dagger.hilt.android.AndroidEntryPoint
 import dog.R
 import dog.model.DogModel
 import dog.presenter.DogBreedContract
 import dog.presenter.DogBreedPresenter
-class DogBreedActivity : AppCompatActivity(), DogBreedContract.View{
+import javax.inject.Inject
 
-    private lateinit var presenter: DogBreedPresenter
+@AndroidEntryPoint
+class DogBreedActivity : AppCompatActivity(), DogBreedContract.View{
+    @Inject
+    lateinit var presenter: DogBreedPresenter
     private lateinit var recyclerView: RecyclerView
     private lateinit var progressBar: ProgressBar
 
@@ -26,8 +30,8 @@ class DogBreedActivity : AppCompatActivity(), DogBreedContract.View{
         progressBar = findViewById(R.id.progressBar)
 
         recyclerView.layoutManager = LinearLayoutManager(this)
+        presenter.attachView(this)
 
-        presenter = DogBreedPresenter(this)
         presenter.fetchDogs()
     }
 
